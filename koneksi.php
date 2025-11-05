@@ -1,13 +1,28 @@
 <?php
-$host = "localhost";
-$username = "xirpl2-31"; // Ganti dengan username database Anda
-$password = "3095660029"; // Ganti dengan password database Anda
-$database = "db_xirpl2-31_1"; // Ganti dengan nama database Anda
+// Konfigurasi Database
+$host = 'localhost';
+$dbname = 'kasir_parfum';
+$username = 'root';
+$password = '';
 
-$koneksi = mysqli_connect($host, $username, $password, $database);
+try {
+    $conn = new PDO("mysql:host=$host;dbname=$dbname", $username, $password);
+    $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+    $conn->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
+} catch(PDOException $e) {
+    die("Koneksi gagal: " . $e->getMessage());
+}
 
-// Cek koneksi
-if (mysqli_connect_errno()) {
-    echo "Koneksi database gagal: " . mysqli_connect_error();
+// Fungsi untuk membersihkan input
+function clean_input($data) {
+    $data = trim($data);
+    $data = stripslashes($data);
+    $data = htmlspecialchars($data);
+    return $data;
+}
+
+// Start session jika belum
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
 }
 ?>
